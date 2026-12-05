@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 380" fill="none" role="img" aria-label="Vape Shop Bangalore Hero Banner Placeholder">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1440" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#fff1f2" />
+      <stop offset="100%" stop-color="#fee2e2" />
+    </linearGradient>
+    <linearGradient id="redStripe" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b91c1c" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#ef4444" />
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="380" fill="url(#bgGrad)" />
+  <circle cx="1260" cy="80" r="220" fill="#fecaca" fill-opacity="0.35" />
+  <circle cx="180" cy="340" r="180" fill="#fecaca" fill-opacity="0.28" />
+  <rect x="0" y="370" width="1440" height="10" fill="url(#redStripe)" />
+
+  <rect x="88" y="68" width="248" height="36" rx="18" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" />
+  <circle cx="110" cy="86" r="5" fill="#dc2626" />
+  <text x="126" y="91" fill="#b91c1c" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">
+    BANGALORE EXPRESS HUB
+  </text>
+
+  <text x="88" y="168" fill="#111827" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">
+    Vape Shop Bangalore
+  </text>
+  <text x="88" y="220" fill="#dc2626" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.5">
+    100% Authentic • 30–60 Min Delivery
+  </text>
+  <text x="88" y="268" fill="#4b5563" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="500">
+    Banner Slot Ready — Replace public/images/banner-placeholder.svg with your custom banner anytime
+  </text>
+
+  <g transform="translate(1050, 78)">
+    <rect width="290" height="220" rx="24" fill="#ffffff" stroke="#fecaca" stroke-width="2" />
+    <rect x="24" y="26" width="242" height="44" rx="12" fill="#fef2f2" />
+    <text x="42" y="53" fill="#b91c1c" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">
+      QR Code Scratch Verified
+    </text>
+    <rect x="24" y="88" width="242" height="44" rx="12" fill="#fef2f2" />
+    <text x="42" y="115" fill="#111827" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">
+      Discreet Tamper-Proof Pack
+    </text>
+    <rect x="24" y="150" width="242" height="44" rx="12" fill="#dc2626" />
+    <text x="42" y="177" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">
+      Same-Day Bengaluru Dispatch
+    </text>
+  </g>
+</svg>
