@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ArrowLeft, ChevronRight, Clock, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
+import { LiveWhatsAppLink } from "@/components/providers/SitePhoneProvider";
 import { BANGALORE_HUB_LOCATIONS } from "@/config/locations";
-import { getWhatsAppOrderUrl, isProductionDomainConfigured, siteConfig } from "@/config/seo";
+import { isProductionDomainConfigured, siteConfig } from "@/config/seo";
 
 export const metadata: Metadata = {
-  title: "Bangalore Locations & Express Hubs | Vape Shop Bangalore",
+  title: "Vape Delivery Bangalore Near Me — 30-Min Hubs | Vape Shop",
   description:
-    "Explore Vape Shop Bangalore express delivery hubs across Koramangala, Indiranagar, HSR Layout, Whitefield, MG Road, Bellandur, and Bengaluru pin codes.",
+    "Explore Vape Shop Bangalore express delivery hubs across Koramangala, Indiranagar, HSR Layout, Whitefield, BTM Layout, MG Road, Bellandur, and Bengaluru pin codes.",
   ...(isProductionDomainConfigured
     ? {
         alternates: {
@@ -77,9 +78,7 @@ export default function LocationsPage() {
           {/* 3-Column Locations Grid */}
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {BANGALORE_HUB_LOCATIONS.map((hub) => {
-              const waUrl = getWhatsAppOrderUrl(
-                `Hi Vape Shop Bangalore, I want to order for delivery in ${hub.name} (${hub.pincodes.join(", ")}).`
-              );
+              const waMessage = `Hi Vape Shop Bangalore, I want to order for delivery in ${hub.name} (${hub.pincodes.join(", ")}).`;
 
               return (
                 <article
@@ -137,22 +136,20 @@ export default function LocationsPage() {
                   {/* Bottom Actions */}
                   <div className="mt-5 flex items-center gap-2.5">
                     <Link
-                      href="/#products"
+                      href={`/locations/${hub.slug}`}
                       className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-xs font-bold text-neutral-900 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
                     >
                       <span>Explore Hub</span>
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
 
-                    <a
-                      href={waUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Order on WhatsApp for ${hub.name}`}
+                    <LiveWhatsAppLink
+                      message={waMessage}
+                      ariaLabel={`Order on WhatsApp for ${hub.name}`}
                       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-xs transition hover:bg-red-700"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    </LiveWhatsAppLink>
                   </div>
                 </article>
               );

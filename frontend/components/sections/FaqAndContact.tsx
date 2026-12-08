@@ -3,20 +3,21 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
 import { BANGALORE_NEIGHBORHOODS, FAQ_ITEMS } from "@/config/catalog";
-import { getWhatsAppOrderUrl } from "@/config/seo";
+import { useSitePhone } from "@/components/providers/SitePhoneProvider";
 
 export function FaqAndContact() {
   const [openIndex, setOpenIndex] = useState<number>(0);
   const [area, setArea] = useState<string>(BANGALORE_NEIGHBORHOODS[0].name);
   const [productNote, setProductNote] = useState<string>("");
   const [submittedNote, setSubmittedNote] = useState<string>("");
+  const { buildWhatsAppUrl } = useSitePhone();
 
   function handleInquirySubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const message = `Hi Vape Shop Bangalore, I'm in ${area} and would like to inquire about: ${
       productNote.trim() || "available vapes & same-day delivery"
     }.`;
-    const url = getWhatsAppOrderUrl(message);
+    const url = buildWhatsAppUrl(message);
     if (url.startsWith("http")) {
       window.open(url, "_blank", "noopener,noreferrer");
     } else {

@@ -35,9 +35,9 @@ export const siteConfig = {
   bannerAlt: "Vape Shop Bangalore — Same-Day Express Delivery Banner",
   ogImage: "/opengraph-image",
   seo: {
-    title: "Vape Shop Bangalore | 100% Authentic & 30-Min Delivery",
+    title: "Vape Shop Bangalore | Buy Vapes Online & 30-Min Delivery",
     description:
-      "Shop 100% authentic disposable vapes, refillable pod kits, coils, and imported e-liquids in Bangalore with 30-60 min express delivery across Bengaluru.",
+      "Buy 100% authentic disposable vapes, Elf Bar, IGET, pod kits & nic salts online at Vape Shop Bangalore with 30-min discreet express delivery across Bengaluru.",
     primaryKeyword: "Vape Shop Bangalore",
     secondaryKeywords: [
       "vape delivery Bangalore",

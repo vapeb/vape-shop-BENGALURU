@@ -4,10 +4,15 @@ import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { BANGALORE_NEIGHBORHOODS } from "@/config/catalog";
-import { getWhatsAppOrderUrl, isProductionDomainConfigured, siteConfig } from "@/config/seo";
+import {
+  LivePhoneLink,
+  LivePhoneText,
+  LiveWhatsAppLink,
+} from "@/components/providers/SitePhoneProvider";
+import { isProductionDomainConfigured, siteConfig } from "@/config/seo";
 
 export const metadata: Metadata = {
-  title: "Contact Vape Shop Bangalore — WhatsApp & Express Desk",
+  title: "Order Vapes in Bangalore — WhatsApp & Call | Vape Shop",
   description:
     "Contact Vape Shop Bangalore on WhatsApp or phone (+91 80531 96885) for instant stock checks and 30-60 minute same-day Bengaluru delivery.",
   ...(isProductionDomainConfigured
@@ -28,9 +33,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const whatsappUrl = getWhatsAppOrderUrl(
-    "Hi Vape Shop Bangalore, I would like to inquire about placing an order."
-  );
+  const whatsappMessage =
+    "Hi Vape Shop Bangalore, I would like to inquire about placing an order.";
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-neutral-900">
@@ -68,27 +72,24 @@ export default function ContactPage() {
                 Call or WhatsApp
               </h2>
               <p className="mt-2 text-base font-bold text-neutral-800">
-                {siteConfig.contactPhoneDisplay}
+                <LivePhoneText />
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <LiveWhatsAppLink
+                  message={whatsappMessage}
                   className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-red-700 sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
-                </a>
+                </LiveWhatsAppLink>
 
-                <a
-                  href="tel:+918053196885"
+                <LivePhoneLink
                   className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-xs font-bold text-neutral-800 transition hover:border-red-300 hover:text-red-600 sm:text-sm"
                 >
                   <Phone className="h-4 w-4 text-red-600" aria-hidden="true" />
                   <span>Call now</span>
-                </a>
+                </LivePhoneLink>
               </div>
             </div>
 

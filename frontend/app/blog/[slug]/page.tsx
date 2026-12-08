@@ -5,8 +5,9 @@ import type { Article, BreadcrumbList, Graph } from "schema-dts";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
+import { LivePhoneText, LiveWhatsAppLink } from "@/components/providers/SitePhoneProvider";
 import { BLOG_POSTS } from "@/config/blog";
-import { getWhatsAppOrderUrl, isProductionDomainConfigured, siteConfig } from "@/config/seo";
+import { isProductionDomainConfigured, siteConfig } from "@/config/seo";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
@@ -97,9 +98,7 @@ export default async function BlogDetailPage({
     "@graph": [articleSchema, breadcrumbSchema],
   };
 
-  const whatsappUrl = getWhatsAppOrderUrl(
-    `Hi Vape Shop Bangalore, I read "${post.title}" and want to check stock.`
-  );
+  const whatsappMessage = `Hi Vape Shop Bangalore, I read "${post.title}" and want to check stock.`;
 
   const morePosts = BLOG_POSTS.filter((p) => p.id !== post.id).slice(0, 3);
 
@@ -169,18 +168,16 @@ export default async function BlogDetailPage({
                   Need Same-Day Delivery in Bangalore?
                 </p>
                 <p className="mt-0.5 text-xs text-neutral-600">
-                  Message our desk on WhatsApp (+91 80531 96885) for live stock.
+                  Message our desk on WhatsApp (<LivePhoneText />) for live stock.
                 </p>
               </div>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <LiveWhatsAppLink
+                message={whatsappMessage}
                 className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-red-700 sm:text-sm"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Order on WhatsApp</span>
-              </a>
+              </LiveWhatsAppLink>
             </div>
           </div>
 

@@ -14,7 +14,8 @@ import {
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { CATALOG_PRODUCTS } from "@/config/catalog";
-import { getWhatsAppOrderUrl, isProductionDomainConfigured, siteConfig } from "@/config/seo";
+import { LiveWhatsAppLink } from "@/components/providers/SitePhoneProvider";
+import { isProductionDomainConfigured, siteConfig } from "@/config/seo";
 
 export function generateStaticParams() {
   return CATALOG_PRODUCTS.map((product) => ({
@@ -85,9 +86,7 @@ export default async function ProductDetailPage({
       ? relatedProducts
       : CATALOG_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
 
-  const whatsappUrl = getWhatsAppOrderUrl(
-    `Hi Vape Shop Bangalore, I want to order ${product.name} (${product.price}) for same-day delivery.`
-  );
+  const whatsappMessage = `Hi Vape Shop Bangalore, I want to order ${product.name} (${product.price}) for same-day delivery.`;
 
   const baseUrl = isProductionDomainConfigured ? siteConfig.siteUrl : undefined;
   const productSchema: Product = {
@@ -246,15 +245,13 @@ export default async function ProductDetailPage({
 
               {/* CTAs */}
               <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href={whatsappUrl}
-                  target={whatsappUrl.startsWith("http") ? "_blank" : undefined}
-                  rel={whatsappUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+                <LiveWhatsAppLink
+                  message={whatsappMessage}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Order Now on WhatsApp ({product.price})</span>
-                </a>
+                </LiveWhatsAppLink>
                 <Link
                   href="/#products"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white px-5 py-3.5 text-sm font-semibold text-neutral-800 transition hover:border-red-300 hover:text-red-600"

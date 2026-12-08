@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Menu, MessageCircle, X, Zap } from "lucide-react";
-import { getWhatsAppOrderUrl, siteConfig } from "@/config/seo";
+import { useSitePhone } from "@/components/providers/SitePhoneProvider";
+import { siteConfig } from "@/config/seo";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -17,7 +18,8 @@ const NAV_LINKS = [
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const whatsappUrl = getWhatsAppOrderUrl();
+  const { buildWhatsAppUrl } = useSitePhone();
+  const whatsappUrl = buildWhatsAppUrl();
 
   return (
     <header id="top" className="sticky top-0 z-50 w-full bg-white shadow-sm">

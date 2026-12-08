@@ -9,11 +9,12 @@ import {
   CATEGORIES,
   type ProductCategory,
 } from "@/config/catalog";
-import { getWhatsAppOrderUrl } from "@/config/seo";
+import { useSitePhone } from "@/components/providers/SitePhoneProvider";
 
 export function ProductCatalog() {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>("All");
   const [query, setQuery] = useState<string>("");
+  const { buildWhatsAppUrl } = useSitePhone();
 
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -107,7 +108,7 @@ export function ProductCatalog() {
         ) : (
           <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
             {filteredProducts.map((product) => {
-              const orderLink = getWhatsAppOrderUrl(
+              const orderLink = buildWhatsAppUrl(
                 `Hi Vape Shop Bangalore, I want to order ${product.name} (${product.price}).`
               );
               const detailHref = `/products/${product.slug}`;

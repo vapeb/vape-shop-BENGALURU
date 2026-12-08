@@ -129,4 +129,14 @@ export const BANGALORE_HUB_LOCATIONS: BangaloreHubLocation[] = [
     pincodes: ["560003", "560055"],
     keyAreas: "Sampige Road, Margosa Road, Orion Mall, Sankey Tank",
   },
+  {
+    slug: "btm-layout",
+    name: "BTM Layout",
+    eta: "30 - 45 Minutes",
+    hubName: "BTM 2nd Stage Express Hub",
+    description:
+      "Fast 30 to 45 minute doorstep vape delivery across BTM Layout 1st & 2nd Stage, Madiwala, and Silk Board with sealed QR-verified devices.",
+    pincodes: ["560076", "560068", "560029"],
+    keyAreas: "Udupi Garden, BTM 2nd Stage, 100ft Ring Road, Madiwala, Silk Board",
+  },
 ];

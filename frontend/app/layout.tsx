@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FloatingWhatsApp } from "@/components/sections/FloatingWhatsApp";
+import { SitePhoneProvider } from "@/components/providers/SitePhoneProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isProductionDomainConfigured, siteConfig } from "@/config/seo";
 import "./globals.css";
@@ -63,8 +64,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={siteConfig.language} className="scroll-smooth">
       <body className="min-h-screen bg-white font-sans text-neutral-900 antialiased selection:bg-red-600 selection:text-white">
         <JsonLd />
-        {children}
-        <FloatingWhatsApp />
+        <SitePhoneProvider>
+          {children}
+          <FloatingWhatsApp />
+        </SitePhoneProvider>
       </body>
     </html>
   );

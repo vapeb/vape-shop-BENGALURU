@@ -6,7 +6,7 @@ import { BlogCatalog } from "@/components/sections/BlogCatalog";
 import { isProductionDomainConfigured, siteConfig } from "@/config/seo";
 
 export const metadata: Metadata = {
-  title: "Vape Blog — Guides & Bangalore Delivery Tips | Vape Shop Bangalore",
+  title: "Vape Guide Bangalore — Reviews & Delivery | Vape Shop",
   description:
     "Buying guides, device reviews, e-liquid tips, and same-day Bangalore vape delivery advice from Vape Shop Bangalore.",
   ...(isProductionDomainConfigured

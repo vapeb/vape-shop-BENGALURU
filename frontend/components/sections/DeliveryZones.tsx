@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MapPin, MessageCircle } from "lucide-react";
 import { BANGALORE_NEIGHBORHOODS } from "@/config/catalog";
-import { getWhatsAppOrderUrl } from "@/config/seo";
+import { useSitePhone } from "@/components/providers/SitePhoneProvider";
 
 export function DeliveryZones() {
   const [selectedArea, setSelectedArea] = useState<string>("Indiranagar");
@@ -17,7 +17,8 @@ export function DeliveryZones() {
     BANGALORE_NEIGHBORHOODS.find((a) => a.name === selectedArea) ??
     BANGALORE_NEIGHBORHOODS[0];
 
-  const orderUrl = getWhatsAppOrderUrl(
+  const { buildWhatsAppUrl } = useSitePhone();
+  const orderUrl = buildWhatsAppUrl(
     `Hi Vape Shop Bangalore, I want to check same-day delivery availability in ${activeHub.name}.`
   );
 
