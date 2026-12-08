@@ -164,6 +164,11 @@ export function ProductCatalog() {
                         <span className="text-sm font-extrabold tracking-tight text-neutral-900 sm:text-lg">
                           {product.price}
                         </span>
+                        {product.originalPrice && (
+                          <span className="text-[11px] font-medium text-neutral-400 line-through sm:text-xs">
+                            {product.originalPrice}
+                          </span>
+                        )}
                         <span className="hidden items-center gap-0.5 text-[10px] font-semibold text-red-600 sm:inline-flex">
                           <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                           <span>Authentic</span>

@@ -196,6 +196,11 @@ export default async function ProductDetailPage({
                 <span className="text-3xl font-extrabold text-red-600">
                   {product.price}
                 </span>
+                {product.originalPrice && (
+                  <span className="text-lg font-semibold text-neutral-400 line-through">
+                    {product.originalPrice}
+                  </span>
+                )}
                 <span className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">
                   100% Authentic • QR Verified
                 </span>
