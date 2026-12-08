@@ -36,6 +36,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${siteConfig.siteUrl}/privacy-policy`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteConfig.siteUrl}/terms-and-conditions`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteConfig.siteUrl}/shipping-policy`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteConfig.siteUrl}/refund-policy`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
     ...CATALOG_PRODUCTS.map((product) => ({
       url: `${siteConfig.siteUrl}/products/${product.slug}`,
       lastModified,

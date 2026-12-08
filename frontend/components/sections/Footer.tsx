@@ -132,10 +132,26 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
+        {/* Bottom Copyright & Policy Links */}
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-neutral-900 pt-6 text-xs text-neutral-500 sm:flex-row">
           <p>© 2026 Vape Shop Bangalore. 18+ Adults Only.</p>
-          <p>White &amp; Red Edition • Same-Day Bengaluru Delivery</p>
+          <nav aria-label="Legal & Policy Links" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy-policy" className="transition hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-and-conditions" className="transition hover:text-white">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/shipping-policy" className="transition hover:text-white">
+              Shipping Policy
+            </Link>
+            <Link href="/refund-policy" className="transition hover:text-white">
+              Refund Policy
+            </Link>
+            <Link href="/contact" className="transition hover:text-white">
+              Contact
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
