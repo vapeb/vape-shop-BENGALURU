@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/config/blog";
 import { CATALOG_PRODUCTS } from "@/config/catalog";
+import { CATEGORY_PAGES } from "@/config/categories";
 import { BANGALORE_HUB_LOCATIONS } from "@/config/locations";
 import { isProductionDomainConfigured, siteConfig } from "@/config/seo";
 
@@ -60,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    ...CATEGORY_PAGES.map((cat) => ({
+      url: `${siteConfig.siteUrl}/${cat.slug}`,
+      lastModified,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+    })),
     ...CATALOG_PRODUCTS.map((product) => ({
       url: `${siteConfig.siteUrl}/products/${product.slug}`,
       lastModified,

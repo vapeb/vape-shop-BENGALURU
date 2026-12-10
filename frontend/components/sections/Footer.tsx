@@ -3,10 +3,10 @@ import Link from "next/link";
 import { MapPin, QrCode, ShieldCheck, Truck, Zap } from "lucide-react";
 import {
   FOOTER_BRANDS,
-  FOOTER_CATEGORIES,
   FOOTER_HUBS,
   TRENDING_SEARCHES,
 } from "@/config/catalog";
+import { CATEGORY_PAGES } from "@/config/categories";
 import { siteConfig } from "@/config/seo";
 
 export function Footer() {
@@ -81,11 +81,11 @@ export function Footer() {
               <span>Categories</span>
             </h3>
             <ul className="mt-4 space-y-2 text-xs text-neutral-400">
-              {FOOTER_CATEGORIES.map((item) => (
-                <li key={item}>
-                  <a href="#products" className="transition hover:text-white">
-                    &rsaquo; {item}
-                  </a>
+              {CATEGORY_PAGES.map((cat) => (
+                <li key={cat.slug}>
+                  <Link href={`/${cat.slug}`} className="transition hover:text-white">
+                    &rsaquo; {cat.label}
+                  </Link>
                 </li>
               ))}
             </ul>
